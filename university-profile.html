@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102f55">
+
+    <title>ASN | University Profile</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, "Noto Sans Myanmar", sans-serif;
+            background: #f5f7fa;
+            color: #26364a;
+        }
+
+
+        /* HEADER */
+
+        header {
+            min-height: 82px;
+            background: #102f55;
+            color: white;
+            padding: 10px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-size: 19px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .brand-subtitle {
+            font-size: 9px;
+            letter-spacing: 1px;
+            color: #d5e0ed;
+            margin-top: 4px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-button {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            border: 1px solid #8195ad;
+            border-radius: 6px;
+            font-size: 21px;
+            transition: 0.2s;
+        }
+
+        .back-button:hover {
+            background: #087d91;
+        }
+
+        .language-buttons {
+            display: flex;
+            gap: 6px;
+        }
+
+        .lang-btn {
+            border: 1px solid #8195ad;
+            background: transparent;
+            color: white;
+            padding: 7px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .lang-btn.active {
+            background: #e9bd45;
+            border-color: #e9bd45;
+            color: #102f55;
+            font-weight: bold;
+        }
+
+
+        /* PROFILE */
+
+        .profile-container {
+            max-width: 1050px;
+            margin: 35px auto 40px;
+            padding: 0 15px;
+        }
+
+        .profile-header {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+        }
+
+        .cover {
+            height: 190px;
+            background: linear-gradient(
+                120deg,
+                #16496d,
+                #087d91
+            );
+            background-size: cover;
+            background-position: center;
+        }
+
+        .profile-main {
+            padding: 0 24px 24px;
+            position: relative;
+        }
+
+        .university-logo {
+            width: 105px;
+            height: 105px;
+            background: white;
+            border: 4px solid white;
+            border-radius: 12px;
+            object-fit: contain;
+            margin-top: -52px;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+
+        .university-name {
+            font-size: 25px;
+            color: #102f55;
+            margin-top: 12px;
+            line-height: 1.5;
+        }
+
+        .profile-subtitle {
+            color: #718096;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+
+        /* ACTION BUTTONS */
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            display: inline-block;
+            text-decoration: none;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 15px;
+            background: #087d91;
+            color: white;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .action-btn.secondary {
+            background: #e8f0f5;
+            color: #102f55;
+        }
+
+
+        /* PROFILE TABS */
+
+        .profile-tabs {
+            display: flex;
+            overflow-x: auto;
+            gap: 25px;
+            background: white;
+            margin-top: 20px;
+            padding: 0 20px;
+            border-radius: 9px 9px 0 0;
+            border-bottom: 1px solid #dce5ed;
+        }
+
+        .tab-btn {
+            white-space: nowrap;
+            border: none;
+            background: transparent;
+            padding: 17px 3px;
+            color: #68798b;
+            font-size: 14px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn.active {
+            color: #087d91;
+            border-bottom-color: #087d91;
+            font-weight: bold;
+        }
+
+        .tab-content {
+            background: white;
+            padding: 25px;
+            border-radius: 0 0 9px 9px;
+            min-height: 180px;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+
+        /* SECTION */
+
+        .section-title {
+            color: #102f55;
+            font-size: 19px;
+            margin-bottom: 18px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .info-item {
+            padding: 14px;
+            background: #f5f8fb;
+            border-radius: 7px;
+        }
+
+        .info-label {
+            color: #77889a;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .info-value {
+            color: #26364a;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .about-text {
+            line-height: 1.8;
+            color: #526477;
+            white-space: pre-wrap;
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            background: #102f55;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            font-size: 13px;
+            margin-top: 40px;
+        }
+
+        .footer-brand {
+            margin-bottom: 12px;
+        }
+
+        .footer-brand h2 {
+            font-size: 23px;
+        }
+
+        .footer-brand p {
+            color: #d5e0ed;
+            font-size: 9px;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        .footer-divider {
+            width: 80%;
+            max-width: 350px;
+            height: 1px;
+            background: #526b88;
+            margin: 0 auto 12px;
+        }
+
+        .footer-copyright {
+            color: #d5e0ed;
+            font-size: 11px;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 10px 4%;
+                min-height: 75px;
+            }
+
+            .brand {
+                gap: 8px;
+            }
+
+            .brand img {
+                width: 40px;
+                height: 40px;
+            }
+
+            .brand-name {
+                font-size: 15px;
+            }
+
+            .brand-subtitle {
+                font-size: 7px;
+                letter-spacing: 0.5px;
+            }
+
+            .header-right {
+                gap: 7px;
+            }
+
+            .back-button {
+                width: 32px;
+                height: 32px;
+                font-size: 19px;
+            }
+
+            .lang-btn {
+                padding: 6px 7px;
+                font-size: 10px;
+            }
+
+            .profile-container {
+                margin-top: 25px;
+            }
+
+            .cover {
+                height: 145px;
+            }
+
+            .profile-main {
+                padding: 0 16px 20px;
+            }
+
+            .university-name {
+                font-size: 20px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tab-content {
+                padding: 18px;
+            }
+
+            .profile-tabs {
+                gap: 18px;
+                padding: 0 14px;
+            }
+
+            .tab-btn {
+                font-size: 13px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="brand">
+
+            <img
+                src="logo2.jpg"
+                alt="ASN Logo"
+            >
+
+            <div>
+
+                <div class="brand-name">
+                    ASN
+                </div>
+
+                <div class="brand-subtitle">
+                    ACADEMIC SOCIETY NETWORK
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="header-right">
+
+            <a
+                href="universities.html"
+                class="back-button"
+                aria-label="Back to Universities"
+            >
+                ←
+            </a>
+
+
+            <div class="language-buttons">
+
+                <button
+                    class="lang-btn"
+                    data-lang="en"
+                >
+                    🇬🇧 EN
+                </button>
+
+                <button
+                    class="lang-btn"
+                    data-lang="my"
+                >
+                    🇲🇲 MM
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- PROFILE -->
+
+    <main class="profile-container">
+
+        <section class="profile-header">
+
+            <div
+                class="cover"
+                id="universityCover"
+            ></div>
+
+
+            <div class="profile-main">
+
+                <img
+                    src="logo2.jpg"
+                    alt="University Logo"
+                    class="university-logo"
+                    id="universityLogo"
+                >
+
+
+                <h1
+                    class="university-name"
+                    id="universityName"
+                >
+                    Loading...
+                </h1>
+
+
+                <p
+                    class="profile-subtitle"
+                    id="universitySubtitle"
+                >
+                    Academic Society Network
+                </p>
+
+
+                <div class="action-buttons">
+
+                    <a
+                        href="#"
+                        class="action-btn"
+                        id="officialWebsite"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        hidden
+                    >
+                        Official Website
+                    </a>
+
+
+                    <button
+                        class="action-btn secondary"
+                        id="shareButton"
+                        type="button"
+                    >
+                        Share
+                    </button>
+
+
+                    <button
+                        class="action-btn secondary"
+                        id="copyLinkButton"
+                        type="button"
+                    >
+                        Copy Link
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TABS -->
+
+        <nav class="profile-tabs">
+
+            <button
+                class="tab-btn active"
+                data-tab="overview"
+            >
+                Overview
+            </button>
+
+            <button
+                class="tab-btn"
+                data-tab="about"
+            >
+                About
+            </button>
+
+            <button
+                class="tab-btn"
+                data-tab="contact"
+            >
+                Contact
+            </button>
+
+        </nav>
+
+
+        <!-- TAB CONTENT -->
+
+        <section class="tab-content">
+
+
+            <!-- OVERVIEW -->
+
+            <div
+                class="tab-panel active"
+                id="overview"
+            >
+
+                <h2
+                    class="section-title"
+                    id="overviewTitle"
+                >
+                    University Information
+                </h2>
+
+
+                <div class="info-grid">
+
+                    <div class="info-item">
+
+                        <div
+                            class="info-label"
+                            id="ministryLabel"
+                        >
+                            Ministry
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="universityMinistry"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <div
+                            class="info-label"
+                            id="typeLabel"
+                        >
+                            Institution Type
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="universityType"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <div
+                            class="info-label"
+                            id="locationLabel"
+                        >
+                            Location
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="universityLocation"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <div
+                            class="info-label"
+                            id="yearLabel"
+                        >
+                            Established Year
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="universityYear"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ABOUT -->
+
+            <div
+                class="tab-panel"
+                id="about"
+            >
+
+                <h2
+                    class="section-title"
+                    id="aboutTitle"
+                >
+                    About University
+                </h2>
+
+                <p
+                    class="about-text"
+                    id="universityAbout"
+                >
+                    —
+                </p>
+
+            </div>
+
+
+            <!-- CONTACT -->
+
+            <div
+                class="tab-panel"
+                id="contact"
+            >
+
+                <h2
+                    class="section-title"
+                    id="contactTitle"
+                >
+                    Contact Information
+                </h2>
+
+
+                <div class="info-grid">
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            Email
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="universityEmail"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            Phone
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="universityPhone"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-brand">
+
+            <h2>ASN</h2>
+
+            <p>
+                ACADEMIC SOCIETY NETWORK
+            </p>
+
+        </div>
+
+
+        <div class="footer-divider"></div>
+
+
+        <p class="footer-copyright">
+            © 2026 Academic Society Network.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="university-profile.js"></script>
+
+</body>
+
+</html>

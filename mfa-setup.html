@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASN MFA Security Test</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px;background:#eef3f8;font-family:Arial,sans-serif;color:#172b4d}
+.container{max-width:460px;margin:25px auto;padding:24px;background:white;border-radius:14px;box-shadow:0 5px 24px #00000012}
+h2{text-align:center;color:#123b68}
+p{line-height:1.5}
+input{width:100%;padding:13px;margin:8px 0 14px;border:1px solid #ccd5df;border-radius:8px;font-size:15px}
+button{width:100%;padding:13px;border:0;border-radius:8px;background:#1266a8;color:white;font-size:15px;margin:5px 0}
+button:disabled{opacity:.55}
+.secondary{background:#36546e}
+.testbtn{background:#087b65}
+.hidden{display:none}
+#qr{text-align:center;margin:18px 0}
+#qr img{max-width:220px}
+#secret,.status{overflow-wrap:anywhere;background:#f0f4f8;padding:12px;border-radius:8px}
+.warning{color:#9b4b00;font-size:13px}
+#message{overflow-wrap:anywhere}
+.result{padding:12px;margin:8px 0;border-radius:8px;background:#f0f4f8;overflow-wrap:anywhere}
+.pass{border-left:4px solid #15966d}
+.fail{border-left:4px solid #c33}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>ASN MFA Security Test</h2>
+<p>Founder / Admin Two-Step Verification</p>
+
+<section id="loginSection">
+<label>Email</label>
+<input id="email" type="email" autocomplete="username">
+<label>Password</label>
+<input id="password" type="password" autocomplete="current-password">
+<button id="loginButton" onclick="login()">Login</button>
+</section>
+
+<section id="existingSection" class="hidden">
+<p>Existing verified Authenticator found.</p>
+<button onclick="startChallenge()">Verify Existing Authenticator</button>
+</section>
+
+<section id="setupSection" class="hidden">
+<p>No verified Authenticator was found.</p>
+<button onclick="enroll()">Generate MFA QR Code</button>
+</section>
+
+<section id="enrollVerifySection" class="hidden">
+<p>Scan this QR Code using Google Authenticator.</p>
+<div id="qr"></div>
+<p>Manual Secret:</p>
+<div id="secret"></div>
+<p class="warning">Keep this Secret private. Never share it.</p>
+<label>6-digit Verification Code</label>
+<input id="enrollCode" inputmode="numeric" maxlength="6">
+<button onclick="verifyEnrollment()">Verify and Activate</button>
+</section>
+
+<section id="challengeSection" class="hidden">
+<p>Enter your current Authenticator code.</p>
+<label>6-digit Verification Code</label>
+<input id="challengeCode" inputmode="numeric" maxlength="6">
+<button onclick="verifyExisting()">Verify MFA</button>
+</section>
+
+<section id="doneSection" class="hidden">
+<h3>MFA Verification Successful</h3>
+<p class="status" id="aalStatus"></p>
+<button class="testbtn" id="testButton" onclick="testPermissions()">Verify Identity & Permissions</button>
+<div id="testResults"></div>
+</section>
+
+<button class="secondary" onclick="logout()">Logout</button>
+<p id="message"></p>
+</div>
+
+<script>
+const SUPABASE_URL="https://oamqrvradnmqodiyoovn.supabase.co";
+const SUPABASE_KEY="sb_publishable_wAQdz-ghNxTIkeOVUv6W1g_RlKfG7U-";
+
+const ACCOUNTS={
+ "5911815b-4591-408e-923a-68f337b0f985":"founder",
+ "3474532d-4b88-45f9-963a-05a52c5d64b6":"founder",
+ "960a947a-00a2-4ee1-83ae-a88832c08c34":"admin"
+};
+
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let factorId=null;
+let challengeId=null;
+let testing=false;
+
+function show(id){
+ ["loginSection","existingSection","setupSection","enrollVerifySection","challengeSection","doneSection"].forEach(x=>{
+  document.getElementById(x).classList.add("hidden");
+ });
+ document.getElementById(id).classList.remove("hidden");
+}
+
+function message(text){
+ document.getElementById("message").textContent=text;
+}
+
+function addResult(title,passed,details){
+ const div=document.createElement("div");
+ div.className="result "+(passed?"pass":"fail");
+ const heading=document.createElement("strong");
+ heading.textContent=(passed?"PASS: ":"FAIL: ")+title;
+ const detail=document.createElement("p");
+ detail.textContent=details;
+ div.append(heading,detail);
+ document.getElementById("testResults").appendChild(div);
+}
+
+async function routeSession(){
+ message("Checking Authenticator factors...");
+ const {data,error}=await client.auth.mfa.listFactors();
+ if(error){message(error.message);return;}
+
+ const verified=(data.totp||[]).find(f=>f.status==="verified");
+ if(verified){
+  factorId=verified.id;
+  show("existingSection");
+  message("Existing verified Authenticator found.");
+  return;
+ }
+
+ const pending=(data.totp||[]).find(f=>f.status==="unverified");
+ if(pending){
+  factorId=pending.id;
+  show("setupSection");
+  message("An unverified factor exists. Continue its setup.");
+  return;
+ }
+
+ factorId=null;
+ show("setupSection");
+ message("No existing Authenticator found.");
+}
+
+async function login(){
+ const button=document.getElementById("loginButton");
+ button.disabled=true;
+ message("Signing in...");
+ try{
+  const {error}=await client.auth.signInWithPassword({
+   email:document.getElementById("email").value.trim(),
+   password:document.getElementById("password").value
+  });
+  if(error){message(error.message);return;}
+  await routeSession();
+ }catch(e){message(e.message||String(e));}
+ finally{button.disabled=false;}
+}
+
+async function enroll(){
+ message("Generating MFA QR Code...");
+ const {data,error}=await client.auth.mfa.enroll({
+  factorType:"totp",friendlyName:"ASN Authenticator"
+ });
+ if(error){message(error.message);return;}
+
+ factorId=data.id;
+ const qr=document.getElementById("qr");
+ qr.replaceChildren();
+ const img=document.createElement("img");
+ img.alt="Authenticator QR Code";
+ img.src=data.totp.qr_code;
+ qr.appendChild(img);
+ document.getElementById("secret").textContent=data.totp.secret;
+ show("enrollVerifySection");
+ message("Scan QR Code and enter verification code.");
+}
+
+async function startChallenge(){
+ if(!factorId){message("No verified factor found.");return;}
+ message("Creating MFA challenge...");
+ const {data,error}=await client.auth.mfa.challenge({factorId});
+ if(error){message(error.message);return;}
+ challengeId=data.id;
+ show("challengeSection");
+ message("Enter your Authenticator code.");
+}
+
+async function verifyExisting(){
+ const code=document.getElementById("challengeCode").value.trim();
+ if(!factorId||!challengeId||!/^[0-9]{6}$/.test(code)){
+  message("Enter a valid 6-digit code.");return;
+ }
+ message("Verifying MFA...");
+ const {error}=await client.auth.mfa.verify({factorId,challengeId,code});
+ if(error){message(error.message);return;}
+ await showAssuranceLevel();
+}
+
+async function verifyEnrollment(){
+ const code=document.getElementById("enrollCode").value.trim();
+ if(!factorId||!/^[0-9]{6}$/.test(code)){
+  message("Enter a valid 6-digit code.");return;
+ }
+ message("Creating MFA challenge...");
+ const {data:challenge,error:challengeError}=await client.auth.mfa.challenge({factorId});
+ if(challengeError){message(challengeError.message);return;}
+ const {error}=await client.auth.mfa.verify({
+  factorId,challengeId:challenge.id,code
+ });
+ if(error){message(error.message);return;}
+ await showAssuranceLevel();
+}
+
+async function showAssuranceLevel(){
+ message("Checking session assurance...");
+ const {data,error}=await client.auth.mfa.getAuthenticatorAssuranceLevel();
+ if(error){message(error.message);return;}
+ show("doneSection");
+ document.getElementById("aalStatus").textContent=
+  "Current session: "+data.currentLevel+" | Next level: "+data.nextLevel;
+ document.getElementById("testResults").replaceChildren();
+ message(data.currentLevel==="aal2"?"MFA successful. Session is AAL2.":"Session is not AAL2. Permission test unavailable.");
+}
+
+async function testPermissions(){
+ if(testing)return;
+ testing=true;
+ const button=document.getElementById("testButton");
+ button.disabled=true;
+ const results=document.getElementById("testResults");
+ results.replaceChildren();
+
+ try{
+  message("Checking current identity...");
+  const {data:userData,error:userError}=await client.auth.getUser();
+  if(userError||!userData.user){
+   addResult("Current Login Identity",false,userError?.message||"No authenticated user.");
+   return;
+  }
+
+  const userId=userData.user.id;
+  const expectedRole=ACCOUNTS[userId];
+
+  const {data:profile,error:profileError}=await client
+   .from("profiles").select("id,role,is_active")
+   .eq("id",userId).maybeSingle();
+
+  if(profileError||!profile){
+   addResult("Profile Lookup",false,profileError?.message||"Profile not found.");
+   return;
+  }
+
+  const identityOK=!!expectedRole&&profile.role===expectedRole&&profile.is_active===true;
+  addResult("Current Login Identity",identityOK,
+   "User ID: "+userId+" | Role: "+profile.role+" | Active: "+profile.is_active);
+
+  if(!identityOK){
+   message("STOP: Account identity or role mismatch.");
+   return;
+  }
+
+  message("Checking AAL2...");
+  const {data:aalData,error:aalError}=await client.auth.mfa.getAuthenticatorAssuranceLevel();
+  const aalOK=!aalError&&aalData.currentLevel==="aal2";
+  addResult("AAL2 Verification",aalOK,
+   aalError?.message||"Current session: "+(aalData?.currentLevel||"unknown"));
+
+  if(!aalOK){
+   message("AAL2 required. Test stopped.");
+   return;
+  }
+
+  message("Testing Staff SELECT...");
+  const {data:logsData,error:logsError}=await client
+   .from("activity_logs").select("id").limit(1);
+
+  addResult("Staff SELECT",!logsError,
+   logsError?.message||"Staff can read activity_logs. Rows returned: "+(logsData?.length||0));
+
+  if(logsError){
+   message("Staff SELECT failed. Review the result.");
+   return;
+  }
+
+  const missingId="00000000-0000-0000-0000-000000000000";
+  message("Testing role-specific RPC permission...");
+
+  const {error:rpcError}=await client.rpc("set_admin_active",{
+   p_admin_id:missingId,
+   p_is_active:false
+  });
+
+  const rpcMessage=rpcError?.message||"";
+  let rpcPassed=false;
+  let rpcTitle="Role-specific RPC Test";
+  let rpcDetails="";
+
+  if(expectedRole==="admin"){
+   rpcTitle="Founder-only RPC Protection";
+   rpcPassed=!!rpcError&&/founder permission required/i.test(rpcMessage);
+   rpcDetails=rpcPassed
+    ?"Admin correctly rejected by Founder-only permission."
+    :(rpcMessage||"Unexpected success. Review function security.");
+  }else{
+   rpcTitle="Founder-only RPC Access";
+   rpcPassed=!!rpcError&&/not found/i.test(rpcMessage)&&!/founder permission required/i.test(rpcMessage);
+   rpcDetails=rpcPassed
+    ?"Founder permission passed; nonexistent Admin target rejected safely: "+rpcMessage
+    :(rpcMessage||"Unexpected success. Review RPC validation and security.");
+  }
+
+  addResult(rpcTitle,rpcPassed,rpcDetails);
+  message("Permission checks completed. No real Admin account was changed.");
+
+ }catch(error){
+  addResult("Unexpected Test Error",false,error?.message||String(error));
+  message("Test stopped due to an unexpected error.");
+ }finally{
+  testing=false;
+  button.disabled=false;
+ }
+}
+
+async function logout(){
+ await client.auth.signOut();
+ factorId=null;
+ challengeId=null;
+ document.getElementById("password").value="";
+ document.getElementById("challengeCode").value="";
+ document.getElementById("enrollCode").value="";
+ document.getElementById("testResults").replaceChildren();
+ show("loginSection");
+ message("Logged out.");
+}
+
+(async function init(){
+ const {data,error}=await client.auth.getSession();
+ if(error){message(error.message);return;}
+ if(data.session){await routeSession();}
+ else{show("loginSection");}
+})();
+</script>
+</body>
+</html>

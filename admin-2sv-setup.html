@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102f55">
+
+    <title>ASN | Two-Step Verification</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fa;
+            color: #263445;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #102f55;
+            color: white;
+            padding: 12px 7%;
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+        }
+
+        .brand p {
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .back-button {
+            color: white;
+            text-decoration: none;
+            font-size: 23px;
+            padding: 5px 10px;
+        }
+
+        /* MAIN */
+
+        main {
+            max-width: 650px;
+            margin: 35px auto;
+            padding: 0 16px;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(
+                120deg,
+                #16496d,
+                #087d91
+            );
+            color: white;
+            text-align: center;
+            padding: 28px 18px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        /* CARD */
+
+        .card {
+            background: white;
+            padding: 25px 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            color: #102f55;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        /* STEPS */
+
+        .step {
+            margin: 20px 0;
+        }
+
+        .step-number {
+            display: inline-flex;
+            width: 27px;
+            height: 27px;
+            align-items: center;
+            justify-content: center;
+            background: #087d91;
+            color: white;
+            border-radius: 50%;
+            margin-right: 7px;
+            font-weight: bold;
+        }
+
+        /* QR CODE */
+
+        #qrContainer {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        #qrImage {
+            max-width: 220px;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: white;
+        }
+
+        /* SECRET KEY */
+
+        #secretContainer {
+            display: none;
+            margin-top: 18px;
+        }
+
+        #secretKey {
+            display: block;
+            background: #f1f4f8;
+            padding: 13px;
+            border-radius: 8px;
+            word-break: break-all;
+            font-family: monospace;
+            margin-top: 8px;
+        }
+
+        /* WARNING */
+
+        .warning {
+            background: #fff6df;
+            border-left: 4px solid #e9bd45;
+            padding: 13px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin: 18px 0;
+        }
+
+        /* FORM */
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd5df;
+            border-radius: 8px;
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #087d91;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+        }
+
+        #formMessage {
+            display: none;
+            margin-top: 15px;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #102f55;
+            color: white;
+            text-align: center;
+            padding: 22px 15px;
+            margin-top: 40px;
+            font-size: 13px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="brand">
+
+            <img
+                src="logo2.jpg"
+                alt="ASN Logo"
+            >
+
+            <div>
+
+                <h2>ASN</h2>
+
+                <p>
+                    ACADEMIC SOCIETY NETWORK
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <a
+            href="admin-login.html"
+            class="back-button"
+        >
+            ←
+        </a>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <h1 id="pageTitle">
+                Two-Step Verification
+            </h1>
+
+            <p id="pageDescription">
+                Secure your ASN Founder or Admin account.
+            </p>
+
+        </section>
+
+
+        <!-- AUTHENTICATOR SETUP -->
+
+        <section class="card">
+
+            <h2>Authenticator Setup</h2>
+
+            <p>
+                Follow the steps below to connect your
+                authenticator application.
+            </p>
+
+
+            <!-- STEP 1 -->
+
+            <div class="step">
+
+                <p>
+                    <span class="step-number">1</span>
+                    Open your Authenticator App.
+                </p>
+
+            </div>
+
+
+            <!-- STEP 2 -->
+
+            <div class="step">
+
+                <p>
+                    <span class="step-number">2</span>
+                    Scan the QR Code below.
+                </p>
+
+
+                <div id="qrContainer">
+
+                    <img
+                        id="qrImage"
+                        alt="Authenticator QR Code"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- SECRET KEY -->
+
+            <div id="secretContainer">
+
+                <p>
+                    If you cannot scan the QR Code,
+                    use the manual setup key.
+                </p>
+
+                <label>
+                    Manual Setup Key
+                </label>
+
+                <code id="secretKey"></code>
+
+                <button
+                    type="button"
+                    id="copySecretButton"
+                    style="margin-top:10px;"
+                >
+                    Copy Setup Key
+                </button>
+
+            </div>
+
+
+            <!-- WARNING -->
+
+            <div class="warning">
+
+                Keep your setup key private.
+                Never share your verification code
+                or authenticator key with anyone.
+
+            </div>
+
+        </section>
+
+
+        <!-- VERIFY AUTHENTICATOR -->
+
+        <section class="card">
+
+            <h2>Verify Your Authenticator</h2>
+
+            <p>
+                Enter the 6-digit code displayed
+                in your Authenticator App.
+            </p>
+
+
+            <div class="step">
+
+                <label for="verificationCode">
+                    Verification Code
+                </label>
+
+                <input
+                    type="text"
+                    id="verificationCode"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    maxlength="6"
+                    placeholder="000000"
+                >
+
+            </div>
+
+
+            <button
+                type="button"
+                id="verifyButton"
+            >
+                Verify and Enable 2SV
+            </button>
+
+
+            <p id="formMessage"></p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 Academic Society Network.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- SUPABASE LIBRARY -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <!-- ADMIN 2SV JAVASCRIPT -->
+
+    <script src="admin-2sv-setup.js"></script>
+
+</body>
+
+</html>

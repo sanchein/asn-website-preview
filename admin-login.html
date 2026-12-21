@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102f55">
+
+    <title>ASN | Admin Login</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, "Noto Sans Myanmar", sans-serif;
+            background: #f3f6fa;
+            color: #26364a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+
+        header {
+            min-height: 82px;
+            background: #102f55;
+            color: white;
+            padding: 10px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .brand-subtitle {
+            font-size: 10px;
+            letter-spacing: 1.2px;
+            margin-top: 3px;
+            color: #d7e4ef;
+        }
+
+        /* HEADER ACTIONS */
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-button {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid white;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            font-size: 21px;
+        }
+
+        /* LANGUAGE */
+
+        .language {
+            display: flex;
+            gap: 6px;
+        }
+
+        .lang-btn {
+            border: 1px solid white;
+            background: transparent;
+            color: white;
+            padding: 7px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .lang-btn.active {
+            background: #e9bd45;
+            border-color: #e9bd45;
+            color: #102f55;
+            font-weight: bold;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(
+                120deg,
+                #16496d,
+                #087d91
+            );
+            color: white;
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        .hero h1 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* MAIN */
+
+        main {
+            width: 100%;
+            max-width: 480px;
+            margin: auto;
+            padding: 35px 18px 45px;
+            flex: 1;
+        }
+
+        /* LOGIN CARD */
+
+        .login-card {
+            background: white;
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 3px 18px rgba(0,0,0,0.07);
+        }
+
+        .login-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 18px;
+            background: #e8f2f7;
+            color: #087d91;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 29px;
+        }
+
+        .login-title {
+            text-align: center;
+            color: #102f55;
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .login-description {
+            text-align: center;
+            color: #718096;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            color: #34465a;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d6e0e9;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            color: #26364a;
+            background: white;
+        }
+
+        input:focus {
+            border-color: #087d91;
+            box-shadow: 0 0 0 2px rgba(8,125,145,0.1);
+        }
+
+        /* PASSWORD */
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #087d91;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* LOGIN BUTTON */
+
+        .login-button {
+            width: 100%;
+            border: none;
+            border-radius: 7px;
+            background: #087d91;
+            color: white;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .login-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* FORM MESSAGE */
+
+        .form-message {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .form-message.error {
+            display: block;
+            background: #fff0f0;
+            color: #b52b2b;
+        }
+
+        .form-message.success {
+            display: block;
+            background: #e8f7ef;
+            color: #187443;
+        }
+
+        /* SECURITY NOTE */
+
+        .security-note {
+            margin-top: 20px;
+            padding: 13px;
+            background: #f3f7fa;
+            border-radius: 7px;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        /* TWO-STEP VERIFICATION */
+
+        .verification-section {
+            display: none;
+            margin-top: 22px;
+            padding-top: 20px;
+            border-top: 1px solid #e1e8ef;
+        }
+
+        .verification-section h3 {
+            color: #102f55;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .verification-section p {
+            color: #718096;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .verify-button {
+            width: 100%;
+            border: none;
+            border-radius: 7px;
+            background: #102f55;
+            color: white;
+            padding: 13px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #102f55;
+            color: white;
+            text-align: center;
+            padding: 22px 15px;
+            font-size: 13px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 10px 4%;
+                min-height: 72px;
+            }
+
+            .brand img {
+                width: 37px;
+                height: 37px;
+            }
+
+            .brand-name {
+                font-size: 12px;
+            }
+
+            .brand-subtitle {
+                font-size: 8px;
+                letter-spacing: 0.5px;
+            }
+
+            .header-actions {
+                gap: 5px;
+            }
+
+            .back-button {
+                width: 31px;
+                height: 31px;
+            }
+
+            .lang-btn {
+                padding: 6px 7px;
+                font-size: 11px;
+            }
+
+            .hero h1 {
+                font-size: 22px;
+            }
+
+            .login-card {
+                padding: 23px 18px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="brand">
+
+            <img
+                src="logo2.jpg"
+                alt="ASN Logo"
+            >
+
+            <div>
+
+                <div class="brand-name">
+                    ASN
+                </div>
+
+                <div class="brand-subtitle">
+                    ACADEMIC SOCIETY NETWORK
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="header-actions">
+
+            <a
+                href="index.html"
+                class="back-button"
+                aria-label="Back to Homepage"
+            >←</a>
+
+
+            <div class="language">
+
+                <button
+                    class="lang-btn"
+                    data-lang="en"
+                    type="button"
+                >
+                    🇬🇧 EN
+                </button>
+
+                <button
+                    class="lang-btn"
+                    data-lang="my"
+                    type="button"
+                >
+                    🇲🇲 MM
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <h1 id="pageTitle">
+            Admin Dashboard Login
+        </h1>
+
+        <p id="pageDescription">
+            Authorized Founder and Admin access only.
+        </p>
+
+    </section>
+
+
+    <!-- LOGIN -->
+
+    <main>
+
+        <section class="login-card">
+
+            <div class="login-icon">
+                🔐
+            </div>
+
+            <h2 class="login-title" id="loginTitle">
+                Admin Login
+            </h2>
+
+            <p class="login-description" id="loginDescription">
+                Sign in using your authorized ASN account.
+            </p>
+
+
+            <!-- LOGIN FORM -->
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label for="email" id="emailLabel">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        maxlength="254"
+                        autocomplete="username"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password" id="passwordLabel">
+                        Password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            autocomplete="current-password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="login-button"
+                    id="loginButton"
+                >
+                    Sign In
+                </button>
+
+
+                <div
+                    class="form-message"
+                    id="formMessage"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+            </form>
+
+
+            <!-- TWO-STEP VERIFICATION -->
+
+            <div
+                class="verification-section"
+                id="verificationSection"
+            >
+
+                <h3 id="verificationTitle">
+                    Two-Step Verification
+                </h3>
+
+                <p id="verificationDescription">
+                    Complete your second verification step to access the ASN Admin Dashboard.
+                </p>
+
+
+                <div class="form-group">
+
+                    <label
+                        for="verificationCode"
+                        id="verificationLabel"
+                    >
+                        Verification Code
+                    </label>
+
+                    <input
+                        type="text"
+                        id="verificationCode"
+                        inputmode="numeric"
+                        autocomplete="one-time-code"
+                        maxlength="10"
+                        placeholder="Enter verification code"
+                    >
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="verify-button"
+                    id="verifyButton"
+                >
+                    Verify & Continue
+                </button>
+
+            </div>
+
+
+            <!-- SECURITY NOTE -->
+
+            <div class="security-note" id="securityNote">
+
+                🔒 This page is restricted to authorized ASN Founders and Admins.
+                Two-Step Verification is required.
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 Academic Society Network (ASN). All Rights Reserved.
+
+    </footer>
+
+
+    <!-- SUPABASE LIBRARY -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <!-- ADMIN LOGIN JAVASCRIPT -->
+
+    <script src="admin-login.js"></script>
+
+</body>
+
+</html>

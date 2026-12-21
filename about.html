@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102f55">
+
+    <title>About ASN | Academic Society Network</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, "Noto Sans Myanmar", sans-serif;
+            background: #f3f6fa;
+            color: #26364a;
+            line-height: 1.8;
+        }
+
+        /* HEADER */
+
+        header {
+            min-height: 82px;
+            background: #102f55;
+            color: white;
+            padding: 10px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .brand img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+        }
+
+        .brand-text {
+            min-width: 0;
+        }
+
+        .brand-name {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 0.4px;
+        }
+
+        .brand-subtitle {
+            font-size: 10px;
+            letter-spacing: 1.2px;
+            margin-top: 3px;
+            color: #d7e4ef;
+        }
+
+        /* HEADER ACTIONS */
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .back-button {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid white;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            font-size: 21px;
+        }
+
+        /* LANGUAGE */
+
+        .language {
+            display: flex;
+            gap: 6px;
+        }
+
+        .lang-btn {
+            border: 1px solid white;
+            background: transparent;
+            color: white;
+            padding: 7px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .lang-btn.active {
+            background: #e9bd45;
+            border-color: #e9bd45;
+            color: #102f55;
+            font-weight: bold;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(
+                120deg,
+                #16496d,
+                #087d91
+            );
+            color: white;
+            text-align: center;
+            padding: 38px 15px;
+        }
+
+        .hero img {
+            width: 95px;
+            height: 95px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: white;
+            padding: 5px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: 23px;
+            margin-bottom: 5px;
+        }
+
+        .hero p {
+            font-size: 14px;
+            margin-top: 5px;
+            line-height: 1.8;
+        }
+
+        /* MAIN CONTENT */
+
+        main {
+            max-width: 950px;
+            margin: auto;
+            padding: 28px 18px 45px;
+        }
+
+        .section {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 9px rgba(0,0,0,0.06);
+        }
+
+        .section h2 {
+            color: #102f55;
+            font-size: 19px;
+            margin-bottom: 12px;
+            border-left: 4px solid #087d91;
+            padding-left: 12px;
+        }
+
+        .section p {
+            text-align: justify;
+            margin-bottom: 10px;
+        }
+
+        .section ul {
+            padding-left: 25px;
+        }
+
+        .section li {
+            margin-bottom: 9px;
+        }
+
+        /* FOUNDER CARDS */
+
+        .founder-card {
+            border: 1px solid #e1e8ef;
+            border-left: 4px solid #087d91;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 14px;
+        }
+
+        .founder-card h3 {
+            color: #102f55;
+            font-size: 17px;
+        }
+
+        .founder-card p {
+            margin: 4px 0;
+            text-align: left;
+        }
+
+        .role {
+            display: inline-block;
+            background: #e5f5f6;
+            color: #087f8c;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #102f55;
+            color: white;
+            text-align: center;
+            padding: 22px 15px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 10px 4%;
+                min-height: 72px;
+            }
+
+            .brand {
+                gap: 7px;
+            }
+
+            .brand img {
+                width: 37px;
+                height: 37px;
+            }
+
+            .brand-name {
+                font-size: 12px;
+            }
+
+            .brand-subtitle {
+                font-size: 8px;
+                letter-spacing: 0.5px;
+            }
+
+            .header-actions {
+                gap: 5px;
+            }
+
+            .back-button {
+                width: 31px;
+                height: 31px;
+            }
+
+            .lang-btn {
+                padding: 6px 7px;
+                font-size: 11px;
+            }
+
+            .hero h1 {
+                font-size: 19px;
+            }
+
+            .section {
+                padding: 17px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="brand">
+
+            <img
+                src="logo2.jpg"
+                alt="ASN Logo"
+            >
+
+            <div class="brand-text">
+
+                <div class="brand-name">
+                    ASN
+                </div>
+
+                <div class="brand-subtitle">
+                    ACADEMIC SOCIETY NETWORK
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="header-actions">
+
+            <a
+                href="index.html"
+                class="back-button"
+                aria-label="Back to Homepage"
+            >←</a>
+
+
+            <div class="language">
+
+                <button
+                    class="lang-btn"
+                    data-lang="en"
+                    type="button"
+                >
+                    🇬🇧 EN
+                </button>
+
+                <button
+                    class="lang-btn"
+                    data-lang="my"
+                    type="button"
+                >
+                    🇲🇲 MM
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <img
+            src="logo2.jpg"
+            alt="ASN Logo"
+        >
+
+        <h1 id="heroTitle">
+            ACADEMIC SOCIETY NETWORK (ASN)
+        </h1>
+
+        <p id="heroDescription">
+            အသိပညာများ ချိတ်ဆက်ခြင်း၊ အခွင့်အလမ်းများ ဖန်တီးခြင်း။
+        </p>
+
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="section">
+
+            <h2 id="introductionTitle"></h2>
+
+            <p id="introductionText"></p>
+
+        </section>
+
+
+        <!-- OPERATION -->
+
+        <section class="section">
+
+            <h2 id="operationTitle"></h2>
+
+            <p id="operationIntro"></p>
+
+            <ul>
+
+                <li id="operation1"></li>
+
+                <li id="operation2"></li>
+
+                <li id="operation3"></li>
+
+                <li id="operation4"></li>
+
+            </ul>
+
+            <p id="operationEnd"></p>
+
+        </section>
+
+
+        <!-- PURPOSE -->
+
+        <section class="section">
+
+            <h2 id="purposeTitle"></h2>
+
+            <ul>
+
+                <li id="purpose1"></li>
+
+                <li id="purpose2"></li>
+
+                <li id="purpose3"></li>
+
+                <li id="purpose4"></li>
+
+                <li id="purpose5"></li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- PROCESS -->
+
+        <section class="section">
+
+            <h2 id="processTitle"></h2>
+
+            <ul>
+
+                <li id="process1"></li>
+
+                <li id="process2"></li>
+
+                <li id="process3"></li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- VISION -->
+
+        <section class="section">
+
+            <h2 id="visionTitle"></h2>
+
+            <ul>
+
+                <li id="vision1"></li>
+
+                <li id="vision2"></li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- FOUNDERS -->
+
+        <section class="section">
+
+            <h2 id="foundersTitle"></h2>
+
+
+            <div class="founder-card">
+
+                <h3 id="founder1Name">
+                    U Oke Soe San Chein
+                </h3>
+
+                <p id="founder1School">
+                    Mandalay University of Teacher Education
+                </p>
+
+                <span class="role" id="founder1Role">
+                    Founder
+                </span>
+
+            </div>
+
+
+            <div class="founder-card">
+
+                <h3 id="founder2Name">
+                    Daw Kyu Kyu Lin
+                </h3>
+
+                <p id="founder2School">
+                    Sagaing Education Degree College
+                </p>
+
+                <span class="role" id="founder2Role">
+                    Founder
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer id="footerText">
+
+        © 2026 Academic Society Network (ASN). All Rights Reserved.
+
+    </footer>
+
+
+    <!-- ABOUT JAVASCRIPT -->
+
+    <script src="about.js"></script>
+
+</body>
+
+</html>

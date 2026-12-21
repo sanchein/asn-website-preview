@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102f55">
+
+    <title>ASN | Universities</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, "Noto Sans Myanmar", sans-serif;
+            background: #f5f7fa;
+            color: #183451;
+        }
+
+        /* HEADER */
+
+        .university-header {
+            min-height: 82px;
+            background: #102f55;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 7%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-logo {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .header-title {
+            font-size: 21px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .header-subtitle {
+            font-size: 9px;
+            letter-spacing: 1px;
+            color: #d5e0ed;
+            margin-top: 4px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-button {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            border: 1px solid #8195ad;
+            border-radius: 6px;
+            font-size: 21px;
+            transition: 0.2s;
+        }
+
+        .back-button:hover {
+            background: #087d91;
+        }
+
+        .language-switch {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .lang-btn {
+            border: 1px solid #8195ad;
+            background: transparent;
+            color: white;
+            padding: 7px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .lang-btn.active {
+            background: #e9bd45;
+            border-color: #e9bd45;
+            color: #102f55;
+            font-weight: bold;
+        }
+
+
+        /* HERO */
+
+        .university-hero {
+            min-height: 190px;
+            background: linear-gradient(
+                120deg,
+                #16496d,
+                #087d91
+            );
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 35px 15px;
+            color: white;
+        }
+
+        .university-hero h1 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .university-hero p {
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 700px;
+        }
+
+
+        /* MAIN CONTENT */
+
+        .university-container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 40px auto;
+            min-height: 350px;
+        }
+
+        .ministry-name {
+            text-align: center;
+            color: #102f55;
+            font-size: 23px;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .university-container h2.institution-heading {
+            color: #102f55;
+            font-size: 19px;
+            border-left: 4px solid #087d91;
+            padding: 10px 14px;
+            margin: 30px 0 18px;
+            background: white;
+            border-radius: 4px;
+        }
+
+
+        /* UNIVERSITY CARD */
+
+        .university-card {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            background: white;
+            border: 1px solid #e8edf3;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 14px;
+            text-decoration: none;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            transition: 0.2s ease;
+        }
+
+        .university-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.09);
+        }
+
+        .university-logo {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .university-card h3 {
+            color: #174b7a;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .university-card p {
+            color: #718096;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+
+        /* STATUS */
+
+        #universityStatus {
+            text-align: center;
+            color: #89909b;
+            padding: 35px 10px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+
+        /* FOOTER */
+
+        .university-footer {
+            background: #102f55;
+            min-height: 145px;
+            margin-top: 40px;
+            padding: 25px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-align: center;
+        }
+
+        .footer-brand h2 {
+            color: white;
+            font-size: 23px;
+        }
+
+        .footer-brand p {
+            color: #d5e0ed;
+            font-size: 9px;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        .footer-divider {
+            width: 80%;
+            max-width: 350px;
+            height: 1px;
+            background: #526b88;
+        }
+
+        .footer-copyright {
+            color: #d5e0ed;
+            font-size: 11px;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .university-header {
+                padding: 10px 4%;
+                min-height: 75px;
+            }
+
+            .header-brand {
+                gap: 8px;
+            }
+
+            .header-logo {
+                width: 40px;
+                height: 40px;
+            }
+
+            .header-title {
+                font-size: 17px;
+            }
+
+            .header-subtitle {
+                font-size: 7px;
+                letter-spacing: 0.5px;
+            }
+
+            .header-right {
+                gap: 7px;
+            }
+
+            .back-button {
+                width: 32px;
+                height: 32px;
+                font-size: 19px;
+            }
+
+            .lang-btn {
+                padding: 6px 7px;
+                font-size: 10px;
+            }
+
+            .university-hero {
+                min-height: 165px;
+                padding: 25px 15px;
+            }
+
+            .university-hero h1 {
+                font-size: 23px;
+            }
+
+            .university-hero p {
+                font-size: 12px;
+            }
+
+            .university-container {
+                width: 92%;
+                margin: 30px auto;
+            }
+
+            .ministry-name {
+                font-size: 19px;
+            }
+
+            .university-container h2.institution-heading {
+                font-size: 16px;
+            }
+
+            .university-card {
+                gap: 12px;
+                padding: 14px;
+            }
+
+            .university-logo {
+                width: 50px;
+                height: 50px;
+            }
+
+            .university-card h3 {
+                font-size: 14px;
+            }
+
+            .university-card p {
+                font-size: 12px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="university-header">
+
+        <div class="header-brand">
+
+            <img
+                src="logo2.jpg"
+                alt="ASN Logo"
+                class="header-logo"
+            >
+
+            <div>
+                <div class="header-title">ASN</div>
+
+                <div class="header-subtitle">
+                    ACADEMIC SOCIETY NETWORK
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="header-right">
+
+            <a
+                href="index.html"
+                class="back-button"
+                aria-label="Back to Homepage"
+            >
+                ←
+            </a>
+
+
+            <div class="language-switch">
+
+                <button
+                    class="lang-btn"
+                    data-lang="en"
+                >
+                    🇬🇧 EN
+                </button>
+
+                <button
+                    class="lang-btn"
+                    data-lang="my"
+                >
+                    🇲🇲 MM
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="university-hero">
+
+        <h1 id="pageTitle">
+            တက္ကသိုလ်များ
+        </h1>
+
+        <p id="pageDescription">
+            သက်ဆိုင်ရာ ဝန်ကြီးဌာနအောက်ရှိ တက္ကသိုလ်များကို လေ့လာနိုင်ပါသည်။
+        </p>
+
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="university-container">
+
+        <h2
+            class="ministry-name"
+            id="ministryName"
+        ></h2>
+
+
+        <div id="universityStatus">
+            တက္ကသိုလ်များ ဖွင့်နေသည်...
+        </div>
+
+
+        <div id="universityContainer"></div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="university-footer">
+
+        <div class="footer-brand">
+
+            <h2>ASN</h2>
+
+            <p>
+                ACADEMIC SOCIETY NETWORK
+            </p>
+
+        </div>
+
+
+        <div class="footer-divider"></div>
+
+
+        <p class="footer-copyright">
+            © 2026 Academic Society Network.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="universities.js"></script>
+
+</body>
+
+</html>

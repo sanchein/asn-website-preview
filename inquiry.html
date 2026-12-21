@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102f55">
+
+    <title>ASN | Inquiry</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, "Noto Sans Myanmar", sans-serif;
+            background: #f3f6fa;
+            color: #26364a;
+        }
+
+        header {
+            min-height: 82px;
+            background: #102f55;
+            color: white;
+            padding: 10px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .brand img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+        }
+
+        .brand-text {
+            min-width: 0;
+        }
+
+        .brand-name {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 0.4px;
+        }
+
+        .brand-subtitle {
+            font-size: 10px;
+            letter-spacing: 1.2px;
+            margin-top: 3px;
+            color: #d7e4ef;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .back-button {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid white;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            font-size: 21px;
+        }
+
+        .language-buttons {
+            display: flex;
+            gap: 6px;
+        }
+
+        .lang-btn {
+            border: 1px solid white;
+            background: transparent;
+            color: white;
+            padding: 7px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .lang-btn.active {
+            background: #e9bd45;
+            border-color: #e9bd45;
+            color: #102f55;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(
+                120deg,
+                #16496d,
+                #087d91
+            );
+            color: white;
+            text-align: center;
+            padding: 38px 15px;
+        }
+
+        .hero h1 {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .inquiry-container {
+            max-width: 850px;
+            margin: 28px auto 45px;
+            padding: 0 15px;
+        }
+
+        .inquiry-card {
+            background: white;
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .section-title {
+            color: #102f55;
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            color: #34465a;
+            margin-bottom: 8px;
+        }
+
+        .required {
+            color: #d64545;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #d6e0e9;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            background: white;
+            color: #26364a;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #087f8c;
+            box-shadow: 0 0 0 2px rgba(8,127,140,0.1);
+        }
+
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .rating-section {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f5f8fb;
+            border-radius: 8px;
+        }
+
+        .rating-title {
+            color: #102f55;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .rating-description {
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 14px;
+            line-height: 1.7;
+        }
+
+        .stars {
+            display: flex;
+            gap: 8px;
+        }
+
+        .star-btn {
+            border: none;
+            background: transparent;
+            color: #c8d0d9;
+            font-size: 32px;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .star-btn.selected {
+            color: #f3b51b;
+        }
+
+        .rating-text {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #718096;
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            border-radius: 7px;
+            background: #087d91;
+            color: white;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .form-message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 6px;
+            display: none;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-message.success {
+            display: block;
+            background: #e8f7ef;
+            color: #187443;
+        }
+
+        .form-message.error {
+            display: block;
+            background: #fff0f0;
+            color: #b52b2b;
+        }
+
+        footer {
+            background: #102f55;
+            color: white;
+            text-align: center;
+            padding: 22px 15px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 10px 4%;
+                min-height: 72px;
+            }
+
+            .brand {
+                gap: 7px;
+            }
+
+            .brand img {
+                width: 37px;
+                height: 37px;
+            }
+
+            .brand-name {
+                font-size: 12px;
+            }
+
+            .brand-subtitle {
+                font-size: 8px;
+                letter-spacing: 0.5px;
+            }
+
+            .header-actions {
+                gap: 5px;
+            }
+
+            .back-button {
+                width: 31px;
+                height: 31px;
+            }
+
+            .lang-btn {
+                padding: 6px 7px;
+                font-size: 11px;
+            }
+
+            .hero h1 {
+                font-size: 23px;
+            }
+
+            .inquiry-card {
+                padding: 20px 16px;
+            }
+
+            .stars {
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="brand">
+            <img
+                src="logo2.jpg"
+                alt="ASN Logo"
+            >
+
+            <div class="brand-text">
+                <div class="brand-name">ASN</div>
+                <div class="brand-subtitle">
+                    ACADEMIC SOCIETY NETWORK
+                </div>
+            </div>
+        </div>
+
+        <div class="header-actions">
+
+            <a
+                href="index.html"
+                class="back-button"
+                aria-label="Back to Homepage"
+            >←</a>
+
+            <div class="language-buttons">
+
+                <button
+                    class="lang-btn"
+                    data-lang="en"
+                    type="button"
+                >
+                    🇬🇧 EN
+                </button>
+
+                <button
+                    class="lang-btn"
+                    data-lang="my"
+                    type="button"
+                >
+                    🇲🇲 MM
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <h1 id="pageTitle">
+            Inquiry & Feedback
+        </h1>
+
+        <p id="pageDescription">
+            ဆက်သွယ်မေးမြန်းခြင်းနှင့် အကြံပြုချက်များ ပေးပို့နိုင်ပါသည်။
+        </p>
+
+    </section>
+
+
+    <!-- INQUIRY FORM -->
+    <main class="inquiry-container">
+
+        <section class="inquiry-card">
+
+            <h2 class="section-title" id="formTitle">
+                Send an Inquiry
+            </h2>
+
+            <p class="section-description" id="formDescription">
+                အောက်ပါအချက်အလက်များကို ဖြည့်စွက်ပြီး ပေးပို့နိုင်ပါသည်။
+            </p>
+
+            <form id="inquiryForm">
+
+                <!-- NAME -->
+                <div class="form-group">
+
+                    <label for="fullName" id="nameLabel">
+                        Full Name <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        maxlength="150"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+                <div class="form-group">
+
+                    <label for="email" id="emailLabel">
+                        Email Address <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        maxlength="254"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- SUBJECT -->
+                <div class="form-group">
+
+                    <label for="subject" id="subjectLabel">
+                        Subject <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="subject"
+                        name="subject"
+                        maxlength="200"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- INQUIRY TYPE -->
+                <div class="form-group">
+
+                    <label for="inquiryType" id="typeLabel">
+                        Inquiry Type <span class="required">*</span>
+                    </label>
+
+                    <select
+                        id="inquiryType"
+                        name="inquiryType"
+                        required
+                    >
+
+                        <option value="" id="typePlaceholder">
+                            Select Inquiry Type
+                        </option>
+
+                        <option value="general" id="generalOption">
+                            General Inquiry
+                        </option>
+
+                        <option value="university" id="universityOption">
+                            University Information
+                        </option>
+
+                        <option value="technical" id="technicalOption">
+                            Technical Support
+                        </option>
+
+                        <option value="feedback" id="feedbackOption">
+                            Feedback / Suggestion
+                        </option>
+
+                        <option value="other" id="otherOption">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- MESSAGE -->
+                <div class="form-group">
+
+                    <label for="message" id="messageLabel">
+                        Message <span class="required">*</span>
+                    </label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        maxlength="5000"
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- FEEDBACK RATING -->
+                <div class="rating-section">
+
+                    <h3
+                        class="rating-title"
+                        id="ratingTitle"
+                    >
+                        Rate Your Experience
+                    </h3>
+
+                    <p
+                        class="rating-description"
+                        id="ratingDescription"
+                    >
+                        ASN Website အတွေ့အကြုံကို ကြယ်ပွင့် ၅ ပွင့်အထိ အဆင့်သတ်မှတ်ပေးနိုင်ပါသည်။
+                    </p>
+
+                    <div
+                        class="stars"
+                        id="starRating"
+                        role="group"
+                        aria-label="5 star rating"
+                    >
+
+                        <button
+                            type="button"
+                            class="star-btn"
+                            data-rating="1"
+                            aria-label="1 star"
+                        >★</button>
+
+                        <button
+                            type="button"
+                            class="star-btn"
+                            data-rating="2"
+                            aria-label="2 stars"
+                        >★</button>
+
+                        <button
+                            type="button"
+                            class="star-btn"
+                            data-rating="3"
+                            aria-label="3 stars"
+                        >★</button>
+
+                        <button
+                            type="button"
+                            class="star-btn"
+                            data-rating="4"
+                            aria-label="4 stars"
+                        >★</button>
+
+                        <button
+                            type="button"
+                            class="star-btn"
+                            data-rating="5"
+                            aria-label="5 stars"
+                        >★</button>
+
+                    </div>
+
+                    <p
+                        class="rating-text"
+                        id="ratingText"
+                    >
+                        Please select a rating.
+                    </p>
+
+                    <input
+                        type="hidden"
+                        id="ratingValue"
+                        name="rating"
+                        value="0"
+                    >
+
+                </div>
+
+
+                <!-- SUBMIT -->
+                <button
+                    type="submit"
+                    class="submit-btn"
+                    id="submitButton"
+                >
+                    Submit Inquiry
+                </button>
+
+                <div
+                    class="form-message"
+                    id="formMessage"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            © 2026 Academic Society Network (ASN)
+        </p>
+    </footer>
+
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="inquiry.js"></script>
+
+</body>
+</html>

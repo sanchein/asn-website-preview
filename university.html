@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102f55">
+    <meta name="description" content="ASN University Directory">
+
+    <title>ASN | Universities</title>
+
+    <!-- GOOGLE FONT -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Myanmar', Arial, sans-serif;
+            background: #f4f6fa;
+            color: #17324f;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: #102f55;
+            min-height: 82px;
+            padding: 10px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-logo {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .brand-text h2 {
+            color: white;
+            font-size: 23px;
+            letter-spacing: 2px;
+        }
+
+        .brand-text p {
+            color: #d4e3f1;
+            font-size: 8px;
+            letter-spacing: 2px;
+        }
+
+        /* HEADER ACTIONS */
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-button {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #58718c;
+            border-radius: 8px;
+            background: transparent;
+            color: white;
+            text-decoration: none;
+            font-size: 25px;
+            font-weight: 600;
+        }
+
+        .back-button:hover {
+            background: #087d91;
+        }
+
+        /* LANGUAGE */
+
+        .language-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            padding: 9px 13px;
+            border: 1px solid #58718c;
+            border-radius: 8px;
+            background: transparent;
+            color: white;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .lang-btn.active {
+            background: #e9bd45;
+            color: #17324f;
+            border-color: #e9bd45;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(
+                110deg,
+                #16496d,
+                #087d91
+            );
+
+            color: white;
+            text-align: center;
+            padding: 45px 18px;
+        }
+
+        .hero h1 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 14px;
+            color: #d7e9f0;
+        }
+
+        /* MINISTRY SECTION */
+
+        .ministry-section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 45px 7% 65px;
+        }
+
+        .section-heading {
+            text-align: center;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            text-align: center;
+            color: #788593;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        #ministryGrid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(180px, 1fr)
+            );
+            gap: 18px;
+        }
+
+        .ministry-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 190px;
+            padding: 22px 15px;
+            background: white;
+            border: 1px solid #e6e9ed;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #17324f;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            transition: 0.2s;
+        }
+
+        .ministry-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 16px rgba(0,0,0,0.08);
+        }
+
+        .ministry-icon {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .ministry-name {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .ministry-status {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 25px;
+            color: #788593;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #102f55;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        .footer p {
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 650px) {
+
+            .header {
+                padding: 10px 5%;
+            }
+
+            .header-logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .brand-text h2 {
+                font-size: 21px;
+            }
+
+            .brand-text p {
+                font-size: 7px;
+            }
+
+            .header-actions {
+                gap: 5px;
+            }
+
+            .back-button {
+                width: 36px;
+                height: 36px;
+                font-size: 22px;
+            }
+
+            .lang-btn {
+                padding: 8px;
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 23px;
+            }
+
+            .ministry-section {
+                padding: 35px 5% 55px;
+            }
+
+            #ministryGrid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .ministry-card {
+                min-height: 165px;
+                padding: 15px 8px;
+            }
+
+            .ministry-icon {
+                width: 60px;
+                height: 60px;
+            }
+
+            .ministry-name {
+                font-size: 13px;
+            }
+
+        }
+
+        @media (max-width: 380px) {
+
+            .brand-text p {
+                letter-spacing: 1px;
+            }
+
+            .lang-btn {
+                padding: 7px;
+                font-size: 11px;
+            }
+
+            .back-button {
+                width: 32px;
+                height: 34px;
+            }
+
+            .hero h1 {
+                font-size: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <img
+                src="logo2.jpg"
+                class="header-logo"
+                alt="ASN Logo">
+
+            <div class="brand-text">
+
+                <h2>ASN</h2>
+
+                <p>ACADEMIC SOCIETY NETWORK</p>
+
+            </div>
+
+        </div>
+
+        <div class="header-actions">
+
+            <a
+                href="index.html"
+                class="back-button"
+                aria-label="Back to Home"
+                title="Back to Home">
+
+                ←
+
+            </a>
+
+            <div class="language-buttons">
+
+                <button
+                    class="lang-btn"
+                    data-lang="en"
+                    type="button">
+
+                    🇬🇧 EN
+
+                </button>
+
+                <button
+                    class="lang-btn active"
+                    data-lang="my"
+                    type="button">
+
+                    🇲🇲 MM
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <h1 id="pageTitle">
+            တက္ကသိုလ်များ
+        </h1>
+
+        <p id="pageDescription">
+            တက္ကသိုလ်များနှင့် ပညာရေးအဖွဲ့အစည်းများကို လေ့လာနိုင်ပါသည်။
+        </p>
+
+    </section>
+
+    <!-- MINISTRY SECTION -->
+
+    <main class="ministry-section">
+
+        <h2
+            class="section-heading"
+            id="ministryHeading">
+
+            ဝန်ကြီးဌာနများ
+
+        </h2>
+
+        <p
+            class="section-description"
+            id="ministryDescription">
+
+            သက်ဆိုင်ရာ တက္ကသိုလ်များကို လေ့လာရန် ဝန်ကြီးဌာနကို ရွေးချယ်ပါ။
+
+        </p>
+
+        <div id="ministryGrid">
+
+            <p class="ministry-status">
+                ဝန်ကြီးဌာနများ ဖွင့်နေသည်...
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>
+            <strong>ACADEMIC SOCIETY NETWORK (ASN)</strong>
+        </p>
+
+        <p>
+            © 2026 ASN. All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <!-- SUPABASE LIBRARY -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- UNIVERSITY JAVASCRIPT -->
+
+    <script src="university.js"></script>
+
+</body>
+</html>

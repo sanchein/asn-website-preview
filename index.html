@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102f55">
+    <meta name="description" content="Academic Society Network (ASN)">
+
+    <title>Academic Society Network (ASN)</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Myanmar', Arial, sans-serif;
+            background: #f4f6fa;
+            color: #17324f;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: #102f55;
+            min-height: 82px;
+            padding: 10px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-logo {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .brand-text h2 {
+            color: white;
+            font-size: 23px;
+            letter-spacing: 2px;
+        }
+
+        .brand-text p {
+            color: #d4e3f1;
+            font-size: 8px;
+            letter-spacing: 2px;
+        }
+
+        /* LANGUAGE */
+
+        .language-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            padding: 9px 13px;
+            border: 1px solid #58718c;
+            border-radius: 8px;
+            background: transparent;
+            color: white;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .lang-btn.active {
+            background: #e9bd45;
+            color: #17324f;
+            border-color: #e9bd45;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(110deg, #16496d, #087d91);
+            min-height: 350px;
+            padding: 40px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-logo {
+            width: 160px;
+            height: 160px;
+            object-fit: contain;
+            background: white;
+            border-radius: 20px;
+            padding: 5px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .hero p {
+            font-size: 15px;
+            color: #d7e9f0;
+        }
+
+        /* NAVIGATION */
+
+        .navigation-section {
+            padding: 45px 7% 48px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .navigation {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .nav-card {
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            background: white;
+            border: 1px solid #e6e9ed;
+            border-left: 5px solid #168093;
+            border-radius: 11px;
+            text-decoration: none;
+            color: #17324f;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            transition: 0.2s;
+            padding: 15px;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        }
+
+        .nav-icon {
+            font-size: 23px;
+        }
+
+        .nav-title {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        /* ADMIN LOGIN */
+
+        .admin-section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 7% 50px;
+        }
+
+        .admin-button {
+            min-height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: #102f55;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: 0.2s;
+        }
+
+        .admin-button:hover {
+            background: #087d91;
+            transform: translateY(-2px);
+        }
+
+        .admin-icon {
+            font-size: 21px;
+        }
+
+        /* SOCIAL SECTION */
+
+        .social-section {
+            background: white;
+            padding: 50px 7% 65px;
+            text-align: center;
+        }
+
+        .social-section h2 {
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .social-description {
+            color: #788593;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .social-card {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 17px;
+            background: white;
+            border: 1px solid #e8eaed;
+            border-radius: 13px;
+            text-align: left;
+            text-decoration: none;
+            color: #17324f;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .social-card img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .social-card strong {
+            font-size: 14px;
+        }
+
+        .social-card p {
+            color: #84909b;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .social-footer {
+            color: #84909b;
+            font-size: 12px;
+            margin-top: 30px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #102f55;
+            height: 28px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 650px) {
+
+            .header {
+                padding: 10px 7%;
+            }
+
+            .header-logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .brand-text h2 {
+                font-size: 21px;
+            }
+
+            .brand-text p {
+                font-size: 7px;
+            }
+
+            .hero {
+                min-height: 350px;
+            }
+
+            .hero-logo {
+                width: 160px;
+                height: 160px;
+            }
+
+            .hero h1 {
+                font-size: 23px;
+            }
+
+            .navigation-section {
+                padding: 45px 7% 30px;
+            }
+
+            .nav-card {
+                min-height: 79px;
+            }
+
+            .admin-section {
+                padding: 0 7% 45px;
+            }
+
+            .social-grid {
+                grid-template-columns: 1fr;
+                max-width: 350px;
+            }
+        }
+
+        @media (max-width: 380px) {
+
+            .brand-text p {
+                letter-spacing: 1px;
+            }
+
+            .lang-btn {
+                padding: 8px;
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 19px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <img
+                src="logo2.jpg"
+                class="header-logo"
+                alt="ASN Logo">
+
+            <div class="brand-text">
+                <h2>ASN</h2>
+                <p>ACADEMIC SOCIETY NETWORK</p>
+            </div>
+
+        </div>
+
+        <div class="language-buttons">
+
+            <button
+                class="lang-btn"
+                data-lang="en"
+                type="button">
+                🇬🇧 EN
+            </button>
+
+            <button
+                class="lang-btn active"
+                data-lang="my"
+                type="button">
+                🇲🇲 MM
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <img
+            src="logo2.jpg"
+            class="hero-logo"
+            alt="ASN Main Logo">
+
+        <h1 data-i18n="welcome">
+            ACADEMIC SOCIETY NETWORK (ASN) မှ ကြိုဆိုပါသည်
+        </h1>
+
+        <p data-i18n="tagline">
+            အသိပညာများ ချိတ်ဆက်ခြင်း၊ အခွင့်အလမ်းများ ဖန်တီးခြင်း။
+        </p>
+
+    </section>
+
+
+    <!-- NAVIGATION SECTION -->
+
+    <section class="navigation-section">
+
+        <nav class="navigation">
+
+            <a href="university.html" class="nav-card">
+
+                <span class="nav-icon">🏛️</span>
+
+                <span class="nav-title" data-i18n="university">
+                    တက္ကသိုလ်များ
+                </span>
+
+            </a>
+
+
+            <a href="inquiry.html" class="nav-card">
+
+                <span class="nav-icon">💬</span>
+
+                <span class="nav-title" data-i18n="inquiry">
+                    မေးမြန်းချက်များ
+                </span>
+
+            </a>
+
+
+            <a href="about.html" class="nav-card">
+
+                <span class="nav-icon">ℹ️</span>
+
+                <span class="nav-title" data-i18n="about">
+                    ASN အကြောင်း
+                </span>
+
+            </a>
+
+        </nav>
+
+    </section>
+
+
+    <!-- ADMIN DASHBOARD LOGIN -->
+
+    <section class="admin-section">
+
+        <a href="admin-login.html" class="admin-button">
+
+            <span class="admin-icon">🔐</span>
+
+            <span data-i18n="adminLogin">
+                Admin Dashboard Login
+            </span>
+
+        </a>
+
+    </section>
+
+
+    <!-- SOCIAL MEDIA -->
+
+    <section class="social-section">
+
+        <h2 data-i18n="connect">
+            ASN နှင့် ချိတ်ဆက်ရန်
+        </h2>
+
+        <p
+            class="social-description"
+            data-i18n="socialDescription">
+
+            Academic Society Network ၏ လူမှုကွန်ရက်များမှတစ်ဆင့်
+            လေ့လာရေးဆိုင်ရာ အချက်အလက်များကို ရယူနိုင်ပါသည်။
+
+        </p>
+
+
+        <div class="social-grid">
+
+
+            <!-- TIKTOK -->
+
+            <a
+                href="https://www.tiktok.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-card">
+
+                <img
+                    src="tiktok.jpg"
+                    alt="TikTok">
+
+                <div>
+
+                    <strong>TikTok</strong>
+
+                    <p data-i18n="tiktokText">
+                        ကျွန်ုပ်တို့၏ Account ကို Follow လုပ်ပါ။
+                    </p>
+
+                </div>
+
+            </a>
+
+
+            <!-- TELEGRAM -->
+
+            <a
+                href="https://telegram.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-card">
+
+                <img
+                    src="telegram.jpg"
+                    alt="Telegram">
+
+                <div>
+
+                    <strong>Telegram</strong>
+
+                    <p data-i18n="telegramText">
+                        ကျွန်ုပ်တို့၏ Group သို့ ဝင်ရောက်ပါ။
+                    </p>
+
+                </div>
+
+            </a>
+
+
+            <!-- FACEBOOK -->
+
+            <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-card">
+
+                <img
+                    src="facebook.jpg"
+                    alt="Facebook">
+
+                <div>
+
+                    <strong>Facebook</strong>
+
+                    <p data-i18n="facebookText">
+                        ကျွန်ုပ်တို့၏ Page ကို Follow လုပ်ပါ။
+                    </p>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <p
+            class="social-footer"
+            data-i18n="socialFooter">
+
+            ASN ၏ တရားဝင် လူမှုကွန်ရက်များမှတစ်ဆင့်
+            ချိတ်ဆက်နိုင်ပါသည်။
+
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer"></footer>
+
+
+    <!-- SUPABASE LIBRARY -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <!-- HOME PAGE JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
